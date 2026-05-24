@@ -1,35 +1,47 @@
-const CART_KEY = "biotech_cart"
-
 export function getCart() {
-  const cart = localStorage.getItem(CART_KEY)
+  const cart = localStorage.getItem("cart")
 
-  if (!cart) {
-    return []
-  }
-
-  return JSON.parse(cart)
+  return cart ? JSON.parse(cart) : []
 }
 
 export function saveCart(cart) {
-  localStorage.setItem(CART_KEY, JSON.stringify(cart))
+  localStorage.setItem("cart", JSON.stringify(cart))
+
+  window.dispatchEvent(new Event("cartUpdated"))
 }
 
 export function addToCart(product) {
   const cart = getCart()
 
-  const existingItem = cart.find((item) => item.id === product.id)
+  const existingProduct = cart.find(
+    (item) => item.id === product.id
+  )
 
-  if (existingItem) {
-    existingItem.quantity += 1
+  if (existingProduct) {
+    existingProduct.quantity += 1
   } else {
     cart.push({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      volume: product.volume,
+      ...product,
       quantity: 1,
     })
   }
 
   saveCart(cart)
+}
+
+export function removeFromCart(productId) {
+  const cart = getCart().filter(
+    (item) => item.id !== productId
+  )
+
+  saveCart(cart)
+}
+
+export function getCartCount() {
+  const cart = getCart()
+
+  return cart.reduce(
+    (acc, item) => acc + item.quantity,
+    0
+  )
 }
