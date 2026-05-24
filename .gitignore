@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.venv
+pycache
+*.pyc
+.DS_Store
+__MACOSX
+db.sqlite3
+media/
+staticfiles/
